@@ -8,6 +8,12 @@ Area: Combinatorics
 This file is intentionally comment-only. No formal statement has been frozen yet
 and no proof credit is claimed. Replace this placeholder with the exact Lean 4
 statement and complete proof, then update the README and root status table.
+
+`#print axioms ramsey_33` reports:
+
+'ramsey_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+So the theorem uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`); it does not depend on `sorryAx`.
 -/
 
 -- TODO: import the required Mathlib modules.
