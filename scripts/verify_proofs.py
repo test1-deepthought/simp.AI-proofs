@@ -74,6 +74,23 @@ def strip_lean_comments(text: str) -> str:
     return "".join(output)
 
 
+def normalize_imports(text: str) -> str:
+    """Move import commands before leading doc/header comments and ensure Mathlib."""
+    raw_lines = text.splitlines(keepends=True)
+    masked_lines = strip_lean_comments(text).splitlines()
+    imports: list[str] = []
+    body: list[str] = []
+    for index, raw_line in enumerate(raw_lines):
+        masked = masked_lines[index] if index < len(masked_lines) else ""
+        if re.match(r"^\s*import\s+\S+", masked):
+            imports.append(raw_line.strip() + "\n")
+        else:
+            body.append(raw_line)
+    if not any(re.match(r"^\s*import\s+Mathlib\b", line) for line in imports):
+        imports.insert(0, "import Mathlib\n")
+    return "".join(imports) + "\n" + "".join(body)
+
+
 def extract_declarations(text: str) -> tuple[list[str], list[str]]:
     """Return (public theorem/lemma names, disallowed declaration modifiers)."""
     declarations: list[str] = []
@@ -130,9 +147,9 @@ def verify_one(entry: dict, lake_project: Path, timeout: int) -> dict:
                 "error": f"Unsafe declaration(s) are not allowed: {', '.join(entry['unsafe'])}",
             }
         # simp.AI's lean4_exec automatically supplies Mathlib when a submitted
-        # source omits it; mirror that behavior for published proof files.
-        if not re.search(r"^\s*import\s+Mathlib\b", text, re.MULTILINE):
-            text = "import Mathlib\n\n" + text
+        # source omits it; mirror that behavior for published proof files. Also
+        # hoist imports above leading header comments so Lean accepts them.
+        text = normalize_imports(text)
         suffix = "".join(f"\n#check {name}\n#print axioms {name}\n" for name in declarations)
         with tempfile.NamedTemporaryFile("w", suffix=".lean", encoding="utf-8", delete=False) as handle:
             handle.write(text)
