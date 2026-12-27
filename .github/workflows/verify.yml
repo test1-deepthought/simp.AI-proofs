@@ -10,13 +10,15 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,3 +42,19 @@ jobs:
           name: axiom-audit
           path: axiom-audit.json
           if-no-files-found: ignore
+      - name: Update README verification status
+        if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: python3 scripts/update_readmes.py --audit axiom-audit.json
+      - name: Commit README status update
+        if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          if git diff --quiet -- README.md '*/README.md'; then
+            echo "README status already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md '*/README.md'
+          git commit -m "Update proof verification status [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

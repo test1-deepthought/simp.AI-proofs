@@ -4,7 +4,7 @@ Public Lean 4 proof showcase workspace for the ten planned standalone proofs com
 
 > **Status: 2 verified, 8 pending.** Proofs 01 and 02 have Lean 4 proofs that compile in the pinned environment and pass the standard-axiom audit. The remaining eight proofs are comment-only `statement.lean` placeholders and carry no proof credit.
 
-These entries correspond to the pending case studies on the [simp.AI Research page](https://www.simp.deepthought.com.au/research).
+These entries correspond to the featured case studies on the [simp.AI Research page](https://www.simp.deepthought.com.au/research).
 
 ## Planned proofs
 
@@ -67,6 +67,8 @@ python3 scripts/verify_proofs.py --jobs 4
 ```
 
 The script scans `*/statement.lean`, skips comment-only placeholders, compiles each non-placeholder source against the pinned Lean/Mathlib project (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`), appends `#check` and `#print axioms` for every public theorem/lemma declaration, rejects non-standard axioms, and writes `axiom-audit.json`.
+
+On pushes to the default branch, the workflow runs `scripts/update_readmes.py` after verification and commits the updated status summary, proof table, layout notes, and per-proof `**Status:**` lines back to the repository with `[skip ci]`.
 
 ## Workflow for each proof
 
