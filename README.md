@@ -60,6 +60,14 @@ A proof moves to **🟢 Verified** only when all of the following are recorded:
 
 Computational experiments, sketches, and informal arguments are welcome as notes, but they are not proof credit until the Lean verification above succeeds.
 
+The repository includes the same published-proof verifier pattern as [`simp.AI-erdos307`](https://github.com/test1-deepthought/simp.AI-erdos307). GitHub Actions runs it on every push and pull request; locally run:
+
+```bash
+python3 scripts/verify_proofs.py --jobs 4
+```
+
+The script scans `*/statement.lean`, skips comment-only placeholders, compiles each non-placeholder source against the pinned Lean/Mathlib project (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`), appends `#check` and `#print axioms` for every public theorem/lemma declaration, rejects non-standard axioms, and writes `axiom-audit.json`.
+
 ## Workflow for each proof
 
 1. Read the proof directory’s `README.md` for the informal statement and formalization notes.
