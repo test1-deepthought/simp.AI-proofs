@@ -2,7 +2,7 @@
 
 Public Lean 4 proof showcase workspace for the ten planned standalone proofs complementary to the flagship [Erdős Problem #307 investigation](https://github.com/test1-deepthought/simp.AI-erdos307).
 
-> **Status: 2 verified, 8 pending.** Verified proofs compile in the pinned environment and pass the standard-axiom audit; pending proofs are comment-only `statement.lean` placeholders and carry no proof credit.
+> **Status: 3 verified, 7 pending.** Verified proofs compile in the pinned environment and pass the standard-axiom audit; pending proofs are comment-only `statement.lean` placeholders and carry no proof credit.
 
 These entries correspond to the featured case studies on the [simp.AI Research page](https://www.simp.deepthought.com.au/research).
 
@@ -13,7 +13,7 @@ These entries correspond to the featured case studies on the [simp.AI Research p
 | 1 | Ramsey number R(3,3) = 6 | Combinatorics | Constructive and contradiction proof | [`01-ramsey-r33`](01-ramsey-r33/README.md) | 🟢 Verified |
 | 2 | IMO 1988 Problem 6 | Number theory | Elementary proof | [`02-imo-1988-p6`](02-imo-1988-p6/README.md) | 🟢 Verified |
 | 3 | Pick’s theorem | Discrete geometry | Geometric argument | [`03-picks-theorem`](03-picks-theorem/README.md) | ⚪ Pending |
-| 4 | Cantor–Schröder–Bernstein theorem | Set theory | Constructive proof | [`04-cantor-schroeder-bernstein`](04-cantor-schroeder-bernstein/README.md) | ⚪ Pending |
+| 4 | Cantor–Schröder–Bernstein theorem | Set theory | Constructive proof | [`04-cantor-schroeder-bernstein`](04-cantor-schroeder-bernstein/README.md) | 🟢 Verified |
 | 5 | Euler’s polyhedron formula | Topology | Combinatorial and topological argument | [`05-euler-polyhedron-formula`](05-euler-polyhedron-formula/README.md) | ⚪ Pending |
 | 6 | Fermat’s two-square theorem | Number theory | Constructive proof | [`06-fermat-two-squares`](06-fermat-two-squares/README.md) | ⚪ Pending |
 | 7 | Brouwer fixed-point theorem in two dimensions | Topology | Fixed-point argument | [`07-brouwer-fixed-point-2d`](07-brouwer-fixed-point-2d/README.md) | ⚪ Pending |
@@ -28,7 +28,7 @@ README.md                         this overview and status table
 01-ramsey-r33/                    README.md + verified statement.lean
 02-imo-1988-p6/                   README.md + verified statement.lean
 03-picks-theorem/                 README.md + statement.lean placeholder
-04-cantor-schroeder-bernstein/    README.md + statement.lean placeholder
+04-cantor-schroeder-bernstein/    README.md + verified statement.lean
 05-euler-polyhedron-formula/      README.md + statement.lean placeholder
 06-fermat-two-squares/            README.md + statement.lean placeholder
 07-brouwer-fixed-point-2d/        README.md + statement.lean placeholder

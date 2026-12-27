@@ -1,6 +1,6 @@
 # 04 · Cantor–Schröder–Bernstein theorem
 
-**Status:** ⚪ Pending — placeholder only; no Lean statement has been frozen and no proof exists yet.
+**Status:** 🟢 Verified — Lean proof compiles and passes the axiom audit.
 **Area:** Set theory
 **Planned focus:** Constructive proof
 
