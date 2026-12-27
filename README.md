@@ -2,7 +2,7 @@
 
 Public Lean 4 proof showcase workspace for the ten planned standalone proofs complementary to the flagship [Erdős Problem #307 investigation](https://github.com/test1-deepthought/simp.AI-erdos307).
 
-> **Status: placeholders only.** All ten proofs below are **pending**. No Lean statement has been frozen and no proof has been produced yet. Nothing in this repository is a verified mathematical result or proof credit. Each proof directory currently contains a README and a comment-only `statement.lean` placeholder.
+> **Status: 2 verified, 8 pending.** Proofs 01 and 02 have Lean 4 proofs that compile in the pinned environment and pass the standard-axiom audit. The remaining eight proofs are comment-only `statement.lean` placeholders and carry no proof credit.
 
 These entries correspond to the pending case studies on the [simp.AI Research page](https://www.simp.deepthought.com.au/research).
 
@@ -10,8 +10,8 @@ These entries correspond to the pending case studies on the [simp.AI Research pa
 
 | # | Proof | Area | Planned focus | Directory | Status |
 |---:|---|---|---|---|---|
-| 1 | Ramsey number R(3,3) = 6 | Combinatorics | Constructive and contradiction proof | [`01-ramsey-r33`](01-ramsey-r33/README.md) | ⚪ Pending |
-| 2 | IMO 1988 Problem 6 | Number theory | Elementary proof | [`02-imo-1988-p6`](02-imo-1988-p6/README.md) | ⚪ Pending |
+| 1 | Ramsey number R(3,3) = 6 | Combinatorics | Constructive and contradiction proof | [`01-ramsey-r33`](01-ramsey-r33/README.md) | 🟢 Verified |
+| 2 | IMO 1988 Problem 6 | Number theory | Elementary proof | [`02-imo-1988-p6`](02-imo-1988-p6/README.md) | 🟢 Verified |
 | 3 | Pick’s theorem | Discrete geometry | Geometric argument | [`03-picks-theorem`](03-picks-theorem/README.md) | ⚪ Pending |
 | 4 | Cantor–Schröder–Bernstein theorem | Set theory | Constructive proof | [`04-cantor-schroeder-bernstein`](04-cantor-schroeder-bernstein/README.md) | ⚪ Pending |
 | 5 | Euler’s polyhedron formula | Topology | Combinatorial and topological argument | [`05-euler-polyhedron-formula`](05-euler-polyhedron-formula/README.md) | ⚪ Pending |
@@ -25,8 +25,8 @@ These entries correspond to the pending case studies on the [simp.AI Research pa
 
 ```text
 README.md                         this overview and status table
-01-ramsey-r33/                    README.md + statement.lean placeholder
-02-imo-1988-p6/                   README.md + statement.lean placeholder
+01-ramsey-r33/                    README.md + verified statement.lean
+02-imo-1988-p6/                   README.md + verified statement.lean
 03-picks-theorem/                 README.md + statement.lean placeholder
 04-cantor-schroeder-bernstein/    README.md + statement.lean placeholder
 05-euler-polyhedron-formula/      README.md + statement.lean placeholder
@@ -37,7 +37,7 @@ README.md                         this overview and status table
 10-erdos-szekeres-monotone-subsequence/  README.md + statement.lean placeholder
 ```
 
-Each placeholder `statement.lean` is intentionally comment-only. It declares no theorem, imports nothing claimed as a result, and carries no proof credit. The file will be replaced by the exact frozen Lean statement and proof when work on that proof begins.
+Each remaining placeholder `statement.lean` is intentionally comment-only. It declares no theorem, imports nothing claimed as a result, and carries no proof credit. The file will be replaced by the exact frozen Lean statement and proof when work on that proof begins.
 
 ## Status legend
 
