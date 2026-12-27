@@ -2,7 +2,7 @@
 
 Public Lean 4 proof showcase workspace for the ten planned standalone proofs complementary to the flagship [Erdős Problem #307 investigation](https://github.com/test1-deepthought/simp.AI-erdos307).
 
-> **Status: 2 verified, 8 pending.** Proofs 01 and 02 have Lean 4 proofs that compile in the pinned environment and pass the standard-axiom audit. The remaining eight proofs are comment-only `statement.lean` placeholders and carry no proof credit.
+> **Status: 2 verified, 8 pending.** Verified proofs compile in the pinned environment and pass the standard-axiom audit; pending proofs are comment-only `statement.lean` placeholders and carry no proof credit.
 
 These entries correspond to the featured case studies on the [simp.AI Research page](https://www.simp.deepthought.com.au/research).
 
